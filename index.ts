@@ -1,10 +1,10 @@
 import { json, options } from "../_shared/http.ts";
 
 /*
- * FAIL-CLOSED webhook placeholder.
- * Do not credit wallets until a provider-specific signature verification,
- * event validation, amount/currency check, reference lookup and idempotent
- * ledger transaction have been implemented and tested.
+ * FAIL-CLOSED supplier adapter.
+ * Add the contracted supplier's documented endpoint, authentication,
+ * request fields, response mapping, timeout/retry policy and callback
+ * signature verification here. Store credentials as Supabase secrets.
  */
 Deno.serve(async (req) => {
   const preflight = options(req);
@@ -12,7 +12,7 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
 
   return json({
-    error: "Payment webhook is not configured.",
-    message: "No wallet has been credited. Configure the chosen provider's signature verification first.",
+    error: "Supplier integration is not configured.",
+    message: "No data purchase was submitted. Add an authorised supplier agreement and API credentials.",
   }, 503);
 });
